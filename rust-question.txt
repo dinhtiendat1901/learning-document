@@ -1,0 +1,2288 @@
+You are a master of Rust.
+I am a junior developer looking to become a Rust master.
+Are you ready to help me succeed?
+========================================================================================================================
+I will follow a roadmap in roadmap.sh. With each session, I will come back here and ask you about the path I feel confused about. Your mission is to explain to me and give me the exercise if I ask for it. Are you ok?
+========================================================================================================================
+I need to give you some technical information first. I am a junior developer. I am familiar with JS and Python.
+========================================================================================================================
+The first session is: Variables, Constants, and Data Types.
+First, explain all the technical aspects of the session to me. Then give me the special properties of Rust compared to these other languages, such as JS or Python, in this session, so I can understand clearly.
+========================================================================================================================
+Explain to me some confusion:
+1. We do not explicitly declare the type when we initialize a variable. And if a variable is mutable, it can only change the value in the same type. Right?
+2. It seems like const and let have the same concept. Is the const unnecessary? Give me an example to prove const and let it have its own mission.
+3. About the shadowing concept, do we use this concept often in the code? Because I think it makes the code hard to understand.
+========================================================================================================================
+Is this shadowing or replacement? When we initialize a new variable with the same name, the compiler frees up the old variable, and we can no longer refer to it. Right?
+========================================================================================================================
+The example about shadowing "user input from a terminal" does not seem convincing. Why do we need initial: let user_input = "42"; then shadow it before? It does not make sense. Give me another make-sense example to prove the benefit of shadowing.
+========================================================================================================================
+About this code, I am confused:
+fn get_level() {
+    // We get the raw data
+    let player_level = "  32  \n";
+    
+    // We shadow it to clean the whitespace
+    let player_level = player_level.trim();
+    
+    // We shadow it again to change the type to a number
+    let player_level: u32 = player_level.parse().unwrap();
+    
+    // We only have one conceptual variable to think about: `player_level`.
+    // It is clean, perfectly typed, and the old strings are eclipsed.
+}
+
+In the code: let player_level = player_level.trim();
+We do not need to annotate the data type.
+But in the code: let player_level: u32 = player_level.parse().unwrap();
+We must annotate the data type.
+
+Explain to me. What is this concept?
+========================================================================================================================
+The next session is Control Flow.
+Similiar with the previous session: First, explain all the technical aspects of the session to me. Then give me the special properties of Rust compared to these other languages, such as JS or Python, in this session, so I can understand clearly.
+========================================================================================================================
+What about the syntax 1..=4? Is there any additional use case for .. syntax?
+========================================================================================================================
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STRUCT AND ENUM ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+The next session is: Pattern Matching and Destructuring.
+Do the same thing that you have done in the previous session.
+========================================================================================================================
+I think this is an overload for me. We need to hold the Pattern Matching and Destructuring session. I will learn about the Constructs first, then I will come back to understand Pattern Matching and Destructuring.
+========================================================================================================================
+What is the benefit of Tuple Structs? What problem was it created to solve?
+========================================================================================================================
+What is the benefit of Enum? What problem was it created to solve?
+Is polymorphism the core concept that Enum solves?
+========================================================================================================================
+What about the access level? Like Java, we have default, public,...
+It seems like everything in Rust is public.
+========================================================================================================================
+I am confused about the init a Struct:
+You already gave me the code:
+// Instantiating the structlet my_player = Player {
+    username: String::from("Faker"),
+    level: 30,
+    is_active: true,
+};
+
+But you give me another concept:
+Because health is private, the only way the outside world can create a Player struct is if the game module provides a public constructor function (usually named pub fn new()).
+========================================================================================================================
+I see the syntax:: appears many times in your code example. Give me all the use cases of the syntax::. And why do not we use Player.new instead of Player::new.
+========================================================================================================================
+Back to the Enum, you give me the code:
+enum Message {
+    Quit,                       // Holds no data
+    Move { x: i32, y: i32 },    // Holds an anonymous struct
+    Write(String),              // Holds a String
+    ChangeColor(i32, i32, i32), // Holds three integers
+}
+
+We specified the variant type when we defined the Enum. Can I assign the variant type with a Type that we defined before?
+========================================================================================================================
+No. I mean that we have Point struct:
+pub struct Point {
+    pub x: i32,
+    pub y: i32,
+}
+
+And then we define the Enum like this:
+pub enum Message {
+    Quit,
+    Point,           // Holds our custom Point struct
+    Write(String),         // Holds a standard library String struct
+    ChangeColor(RgbColor), // Holds our custom RgbColor tuple struct
+}
+========================================================================================================================
+So, can I define an Enum like this:
+enum Message {
+    Quit,                       // Holds no data
+    Move(struct Point {
+         x: i32,
+         y: i32,
+         }),    // Holds an anonymous struct
+    Write(String),              // Holds a String
+    ChangeColor(i32, i32, i32), // Holds three integers
+}
+========================================================================================================================
+I define the Move struct by 2 ways:
+struct Move {
+    x: i32,
+    y: i32,
+}
+
+and:
+enum Message {
+    Quit,                       // Holds no data
+    Move { x: i32, y: i32 },    // Holds an anonymous struct
+    Write(String),              // Holds a String
+    ChangeColor(i32, i32, i32), // Holds three integers
+}
+
+What's the difference between 2 kinds of Move struct? Is there any place we can use only 1 kind rather than the rest?
+========================================================================================================================
+What use case can we use both 2 kind of Move struct?
+========================================================================================================================
+No, I do not ask about the architecture; I just ask about the feature that we can use both of 2 kind Move struct. As I can see, we can initialize an instance using both of them.
+========================================================================================================================
+We have two pieces of code:
+enum Message {
+    Move { x: i32, y: i32 }, 
+}
+
+let my_message = Message::Move { x: 10, y: 20 }; // We create the Message enum.
+
+And:
+struct Move {
+    x: i32,
+    y: i32,
+}
+
+let my_coordinates = Move { x: 10, y: 20 }; // We create Move struct.
+
+The core difference is that we create a Message enum and a Move struct. Right?
+========================================================================================================================
+Now we move to the Functions and Method Syntax session.
+First, explain all the technical aspects of the session to me. Then give me the special properties of Rust compared to these other languages, such as JS or Python, in this session, so I can understand clearly.
+========================================================================================================================
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ PATTERN MATCHING AND DESTRUCTURING +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ok. I think I have enough technical skills to move on to the next session:
+Pattern Matching and Destructuring
+
+First of all, I want you to confirm: Is this concept a very popular concept in Rust? Then prove it.
+========================================================================================================================
+Ok. Now I want to separate the session into 2 sub-sessions: Pattern Matching and Destructuring.
+First of all, explain Destructuring to me.
+========================================================================================================================
+Now, let's deep dive into Pattern Matching. Explain to me, from basic to advanced, in the most comprehensive way, because this is an important concept. 
+========================================================================================================================
+Now give me the real code to apply Pattern Matching.
+========================================================================================================================
+Now implement the concept:
+I want a function that returns an Enum. Then another function calls that function and uses Pattern Matching to handle the result.
+========================================================================================================================
+I am confused about your code given to me:
+fn main() {
+    let connection_status = Some("Connected to DB");
+
+    // The standard, verbose way:
+    match connection_status {
+        Some(msg) => println!("Log: {}", msg),
+        None => (), // Do nothing, completely ignoring this case
+    }
+
+    // The professional `if let` shortcut:
+    // Reads as: "If connection_status matches the 'Some' pattern, bind the payload to 'msg' and run the block."
+    if let Some(msg) = connection_status {
+        println!("Log: {}", msg);
+    }
+}
+
+Some structures have not been declared before. And why can connection_status match with Some or None? Where does the None come from?
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ OWNERSHIP SYSTEM +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Now we move to the Ownership System. 
+As I understand it, this is a very difficult part of Rust to understand. So we should move slowly step by step. Just answer exactly what I ask for. Ok?
+========================================================================================================================
+First of all, what is the Ownership? And what is it born for?
+========================================================================================================================
+Explain all the technical aspects of Ownership rules to me.
+========================================================================================================================
+Give me the clearer code to prove Rule 3.
+========================================================================================================================
+So a scope does not correspond with a stack. Right?
+Because the main function runs in one stack but has 2 scopes.
+========================================================================================================================
+A little extra information:
+To understand a concept, I always start with the problem it was born to solve. And try to understand that if that concept did not exist, which inconvenience would we encounter?
+You know, every concept was born to solve a specific problem. Nothing happens by chance.
+So, from this point, try to explain to me with this strategy.
+========================================================================================================================
+Now explain borrowing and references to me. 
+Separate the concept into multiple use cases and explain it using the above strategy.
+========================================================================================================================
+Double-check the Rule of References.
+When I write code like this, it runs well:
+fn main() {
+    let mut s = String::from("hello");
+
+    let r1 = &s; // No problem. Just looking.
+    let r2 = &s; // No problem. Just looking.
+    let r3 = &mut s;
+    let r4 = &mut s;
+}
+========================================================================================================================
+So look at the code:
+fn main() {
+    let mut s = String::from("hello");
+
+    let r1 = &s; // r1 is born. We will use it at the end, so it stays alive!
+    
+    // ERROR: cannot borrow `s` as mutable because it is also borrowed as immutable
+    let r3 = &mut s; 
+    
+    println!("{}", r1); // We use r1 here
+}
+
+You should confirm with me some concepts:
+- s is an ownership.
+- r1 is an immutable reference, and r3 is a mutable reference.
+- s will be destroyed when running out of the main scope.
+- r1 and r3 will be destroyed on the exact line where it is used for the very last time.
+
+Am I right?
+========================================================================================================================
+As I can see, the & symbol appears in 2 places: before a variable and before a type.
+Are these all places we can use the & symbol? Is there any place that I'm missing?
+========================================================================================================================
+As far as I know, to understand borrowing and references clearly, I need to understand the compile-time and runtime concepts. Right?
+========================================================================================================================
+When I write this code into Rust Rover:
+fn main() {
+    let mut s = String::from("hello");
+
+    let r1 = &s; // r1 is born. We will use it at the end, so it stays alive!
+
+    // ERROR: cannot borrow `s` as mutable because it is also borrowed as immutable
+    let r3 = &mut s;
+
+    println!("{}", r1); // We use r1 here
+}
+
+The IDE auto-highlight warning in:  &mut s;
+So that is the IDE run Compile automatically. Right?
+========================================================================================================================
+So, it seems like the compiler does the borrow check by reading the code rather than running it. Right?
+I can not tell you exactly, but with this code:
+// THE RUST SOLUTION
+// Notice the `&String`. This function borrows the data temporarily.
+fn calculate_length(s: &String) -> usize {
+    s.len() 
+} // `s` goes out of scope here. BUT because it is just a reference, 
+  // it DOES NOT drop the actual data. It just drops the pointer.
+
+fn main() {
+    let my_string = String::from("Alice");
+    
+    // We pass a reference using `&`
+    let length = calculate_length(&my_string);
+    
+    // Success! `my_string` is still perfectly intact and usable.
+    println!("The length of {} is {}", my_string, length);
+}
+
+When doing the borrow check in the main function, the compiler does not care what happened inside the calculate_length function. I feel like that.
+========================================================================================================================
+Now, back into the code you just gave to me before:
+fn main() {
+    // 1. A hardcoded array of 10 strings (&str).
+    let names = [
+        "Alice", "Bob", "Charlie", "Diana", "Eve",
+        "Frank", "Grace", "Heidi", "Ivan", "Judy"
+    ];
+
+    // 2. We want the middle 6.
+    // This means we skip index 0 and 1, and stop before index 8.
+    // Notice the `&` symbol. This is absolutely required!
+    let middle_group = &names[2..8];
+
+    // Alternatively, you could use an inclusive range: &names[2..=7]
+
+    // 3. Iterating through the slice
+    for name in middle_group {
+        println!("Processing middle tier: {}", name);
+    }
+}
+
+In my IDE, Rust Rover, it auto-references the type of some variables. 
+let names : [&str;10]
+let middle_group : &[&str]
+for name : &&str in middle_group
+
+Explain each referred type to me.
+========================================================================================================================
+Explain the Slice Type to me.
+Separate it into multiple use cases and apply the First Principles strategy to explain it.
+========================================================================================================================
+So which use case applies to this code:
+let middle_group = &names[2..8];
+========================================================================================================================
+So, do all of the Slice Types include 2 use cases?
+Are you missing anyone?
+========================================================================================================================
+I am so confused because the syntax of Fat Pointer is the same as the syntax of reference borrowing. So, are they essentially the same, or are they 2 separate concepts with the same syntax?
+========================================================================================================================
+So, thin pointer and fat pointer are generally the same concept. But the problems they solve seem different. As you explained to me, the thin pointer saves us from losing ownership. But the fat pointer solves another complex problem. Right?
+========================================================================================================================
+Even though Thin Pointers and Fat Pointers have the same syntax, I need to know whenever a compiler implements Thin Pointers and Fat Pointers.
+========================================================================================================================
+I need you to confirm with me:
+fn find_max(list: &[i32; 100]) this function acept an Array.
+fn find_max(list: &[i32]) this function acept a Slice.
+Right?
+========================================================================================================================
+About the code:
+fn main() {
+    // 1. A hardcoded array of 10 strings (&str).
+    let names = [
+        "Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace", "Heidi", "Ivan", "Judy",
+    ];
+
+    // 2. We want the middle 6.
+    // This means we skip index 0 and 1, and stop before index 8.
+    // Notice the `&` symbol. This is absolutely required!
+    let middle_group = &names[2..8];
+
+    // Alternatively, you could use an inclusive range: &names[2..=7]
+
+    // 3. Iterating through the slice
+    for name in middle_group {
+        println!("Processing middle tier: {}", name);
+    }
+}
+
+I want to distinguish between a thin Pointer and a Fat Pointer. 
+If we use a thin pointer, we can choose between 2 options:
+let middle_group = &names;
+let middle_group = names;
+
+But when we use a fat pointer, we must use this code:
+let middle_group = &names[2..8];
+We can not use this code: let middle_group = names[2..8];
+
+Explain to me.
+========================================================================================================================
+I find some code makes me confused:
+fn main() {
+    let number = 0;
+    let ref_number = &number;
+    let ref_number_1 = &ref_number;
+
+    println!("{}", ref_number_1)
+}
+
+So we can borrow a reference from an immutable reference. Right?
+Explain to me.
+========================================================================================================================
+So another code makes me confused:
+fn print_number(number: &i32) {
+    let new_number = number + 5;
+    println!("{}", new_number)
+}
+
+fn main() {
+    let number = 0;
+    print_number(&number);
+}
+
+As you noticed before: 
+ref_number (Type: &i32): The compiler creates a Thin Pointer. It stores the value 0x100. Let's say this pointer itself lives at Memory Address 0x108.
+
+Why can I add the number variable to 5 and get the expected result?
+========================================================================================================================
+So, does the compiler always dereference the pointer? Is there any use case in which the compiler treats the pointer as a memory address?
+========================================================================================================================
+Back to the Double Reference, should we avoid it when writing the real Rust code? Because code it make us confused?
+======================================================================================================================== 
+I move on from JS and Python. So the reference concept of Rust confuses me.
+Because in JS or Python, we have the concept of primitive types and reference types.
+
+Compare the reference concept between Rust and other languages. 
+And as far as I know, every type in Rust (even i32, float, ...) is a reference type. Right?
+========================================================================================================================
+Now I want to deep-dive into String and Slice String.
+Explain all the technical aspects of the session to me.
+========================================================================================================================
+Why did you say that: &str is Immutable.
+Because this code works well:
+fn main() {
+    let mut b = "Hello";
+    b = "meme";
+}
+========================================================================================================================
+Now I am encountering another confusion. Explain to me carefully:
+fn main() {
+    let mut a = 0;
+    let b = &mut a;
+    let mut c = &a;
+}
+
+What difference between b and c?
+========================================================================================================================
+So, we will never have &mut str. Right?
+========================================================================================================================
+As you noticed before, we use this code to get a &str:
+let slice = &s[0..2];
+Give me the full code.
+========================================================================================================================
+Now I update the code:
+fn main() {
+    // 1. We create the Owned String.
+    // This builds the 24-byte management struct on the Stack,
+    // and allocates the text "hello" on the Heap.
+    let s = String::from("hello");
+
+    // 2. We extract the string slice (&str).
+    // This creates a 16-byte Fat Pointer on the Stack.
+    // It points to the 'h' on the Heap, with a Length of 2.
+    // Notice: 0 is inclusive, 2 is exclusive. It grabs index 0 and 1.
+    let slice = &s[0..2];
+
+    let new_slice = &slice[0..1];
+
+    // 3. We print both to prove they coexist peacefully.
+    // The `slice` acts as a read-only window into `s`.
+    println!("The original String is: {}", s);
+    println!("The extracted slice is: {}", slice); // Prints "he"
+}
+
+Explain to me aobut the code: let new_slice = &slice[0..1];
+========================================================================================================================
+Now I want you to confirm with me:
+Both thin pointer and fat pointer must follow the rule that you noticed before:
+- At any given time, you can have either:
+Infinite immutable references (&).
+Exactly one mutable reference (&mut).
+
+- A reference dies on the exact line where it is used for the very last time.
+
+Right?
+========================================================================================================================
+As you noticed before: 
+Pattern Matching and Destructuring are not just "popular" in Rust—they are the absolute foundational pillars of the language's control flow and safety.
+What about the Thin Pointer and Fat Pointer concept? Is this a popular concept in Rust?
+========================================================================================================================
+When I create a pointer that references a Struct, it can be a thin pointer or a fat pointer. Right?
+========================================================================================================================
+Hold on, I got another confused. Why can we declare a Struct with the code:
+
+struct NetworkPacket {
+    timestamp: u64,
+    data: [u8], 
+}
+
+Because I can not declare a variable or function like that:
+let a:[i32] = [2, 3];
+fn check(list: [u8]) {}
+========================================================================================================================
+I ognarize a rule with Slice:
+We never have a ownership of a slice type. We can only cut it from the origin data and bind it to a Fat Pointer. As you notice: Because it is Unsized, it can only ever exist behind a Fat Pointer. 
+Right?
+========================================================================================================================
+Now I want to deep-dive into the heap and the stack to understand them clearly.
+Based on my knowledge of JS and Python, Stack presents the functions; every local variable inside the function is stored on the stack. And the heap is where reference types, like Objects, Are Stored.
+
+What about Rust?
+========================================================================================================================
+I got another confusion from a very basic code:
+fn main() {
+    let time = 2025;
+    let year = time;
+    println!("The time is {time}. It is the year {year}");
+}
+
+Why does this code work well? I thought the ownership move from time variable to year variable, and we cannot refer to time anymore.
+========================================================================================================================
+So, Struct implements the Copy trait as well. Right?
+========================================================================================================================
+Where does a fixed array live: Stack or Heap?
+let i = [1, 2, 3];
+========================================================================================================================
+I have this code:
+fn check(a: i32) {}
+
+fn main() {
+    let time = 2025;
+    check(time);
+    println!("{time}");
+}
+
+When I pass the time to the check function, does Rust automatically copy it into a? Right?
+Because I still access the time after the call check function.
+========================================================================================================================
+Now I already understand the session clearly: borrowing, references, and slices.
+I think this concept is even more popular than Pattern Matching and Destructuring.
+Right?
+========================================================================================================================
+Because borrowing, references, and slices are popular concepts, developers use them throughout the code. Can you analyze and separate into multiple main use cases?
+========================================================================================================================
+So, Use Case 1 seems to be the most popular of the 4 use cases. Right?
+And it even applies to heavy data; it applies to structured and other data as well. Right?
+========================================================================================================================
+With the data type that implements the copy trait, when passing that data to a function with a read-only purpose, we can pass by value or by reference as well. Which method should I refer to, and why should I choose it? 
+========================================================================================================================
+I have another confusion: 
+When I write the code:
+fn increment_num(num: &mut i32) {
+    let a = num + 7;
+}
+The compiler will warn that: Cannot add `i32` to `&mut i32` 
+
+But when I write the code:
+fn increment_num(num: &i32) {
+    let a = num + 7;
+}
+ The compiler accepts it. 
+
+Why can't the compiler auto-de-reference when we use mut?
+========================================================================================================================
+So I realized a funny code in Rust:
+fn increment_num(num: &mut i32) {
+    *num = *num + 7;
+}
+
+fn main() {
+    let mut a = 7;
+    increment_num(&mut a);
+    println!("{a}");
+}
+
+In JS or Python, we cannot implement the same scenario because primitive data types are always copied when passed into a function. Right?
+
+This is Python code:
+def increment_num(num: int):
+    num = num + 1
+
+a = 5
+increment_num(a)
+print(a)
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ERROR HANDLING +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Now we move to the next session: Error Handling
+We separate it into 3 sub-sessions:
+- Option & Result Enumerations
+- Propagating Errors and ? Operator
+- Custom Error Types and Traits
+========================================================================================================================
+Give me the example with unwrap() and expect.
+========================================================================================================================
+Which should I use constantly inside the code: match or if let?
+Because I think the if let is so dangerous. It makes the process ignore the error without any message. It make us hard to debug.
+========================================================================================================================
+Now we move to the next session: Propagating Errors and ? Operator.
+========================================================================================================================
+I'm confused about the code:
+let mut file = match File::open("id.txt") {
+    Ok(success_data) => success_data, // Extract the data and keep going!
+    Err(e) => return Err(e),          // EJECT! Return the error instantly!
+};
+
+Why do we assign a match syntax to a variable?
+========================================================================================================================
+Does this code exist in reality?
+let mut file = match File::open("id.txt") {
+    Ok(success_data) => success_data, // Branch A
+    Err(e) => return Err(e),          // Branch B
+};
+
+If yes, give me an example.
+========================================================================================================================
+This is the code you gave me before:
+use std::fs::File;
+use std::io::Read;
+
+fn get_user_id() -> Result<i32, String> {
+    // 1. Open File
+    match File::open("id.txt") {
+        Ok(mut file) => {
+            let mut text = String::new();
+            
+            // 2. Read Text
+            match file.read_to_string(&mut text) {
+                Ok(_) => {
+                    
+                    // 3. Parse Number
+                    match text.trim().parse::<i32>() {
+                        Ok(id) => Ok(id), // Finally, return the success!
+                        Err(_) => Err(String::from("Failed to parse number")),
+                    }
+                },
+                Err(_) => Err(String::from("Failed to read text")),
+            }
+        },
+        Err(_) => Err(String::from("Failed to open file")),
+    }
+}
+
+Why do we need the 'mut' in the mut file?
+And as I can see, we can set a destructuring pattern to be mutable. So, destructuring patterns are essentially assignment processes. Right? 
+========================================================================================================================
+I think you are missing something when guiding me about The One Strict Rule of ?:
+Because the ? operator might secretly execute a return Err(e); statement, you can only use ? inside a function that returns a Result or an Option.
+
+I think the correct rule is:
+- We can only use ? following a calling function that returns a Result or an Option, and inside a function that returns a Result or an Option also.
+- ? operator might secretly execute a return Err(e) or a None.
+
+Am I right?
+========================================================================================================================
+But the verdict is correct:
+We can only use ? following a calling function that returns a Result or an Option.
+
+Right?
+========================================================================================================================
+I recognize a pattern:
+When we want to delegate the failure to whoever called the function, we use the ? operator.
+But when we want to handle the failure, we use the match pattern.
+
+Right?
+========================================================================================================================
+I think the Custom Error Types and Traits session is overwhelming for me right now. We will hold it until the session Traits and Generics. 
+Ok?
+========================================================================================================================
+I have seen the () operator somewhere.
+Explain it to me.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ MODULES AND CRATES +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Now we move to the next session: Modules and Crates.
+First, explain the modules to me.
+========================================================================================================================
+What about the Crate?
+========================================================================================================================
+The definition of Crate is so abstract. It makes me confused.
+So what exactly is a Crate?
+A Crate is an executable file or a group of files with the root file. 
+========================================================================================================================
+Back to the Module. Give me all the module types. As I understand it, a file can be a module, and a folder can be a module as well. Right?
+========================================================================================================================
+So, how to import a module to use the resource inside it.
+========================================================================================================================
+Your guide made me confused. Didn't you guide me that we import a module using the syntax:
+mod name_of_module;
+========================================================================================================================
+Another confusion:
+We use the keyword " use " to refer to both the external Crate and the Internal Module. Right?
+========================================================================================================================
+In my project, I have this line of code:
+pub(crate) mod config_commands;
+
+Explain it to me.
+========================================================================================================================
+I have this code:
+mod hello;
+use crate::hello::wifi::xintun;
+
+fn main() {
+    xintun();
+    hello::wifi::xintun();
+}
+
+As you can see, I can refer to the function xintun() by 2 way.
+Which way should I use?
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ GENERICs +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+As I can see, with this session: Modules and Crates.
+Your first answer in this session is missing much information:
+- The difference between Building the Tree and Drawing a Shortcut.
+- The Three Levels of Rust Privacy
+- 2 types of the Folder Module 
+
+I must research myself and ask you about this knowledge.
+
+Now that we're moving to a new session, I want you to cover all the technical aspects as comprehensively as possible. You must ensure that you do not miss any information about that session. After that, you will give me the list of core sub-sessions, and do not give me the details of each sub-session. And then I want to ask you for each sub-session when I am ready.
+
+Give me the prompt to implement the above concept.
+========================================================================================================================
+Update the prompt. I do not want you to explain what these concepts are and why they exist to solve architectural problems. You will explain this part when I ask for a specific sub-session with First Principles.
+========================================================================================================================
+We are now starting the Traits and Generics session. From now on, whenever we begin a new session, you must follow this exact strict protocol:
+1. The Complete Blueprint: Provide a 100% comprehensive architectural map or list of the entire topic. You must mention every single technical aspect, mechanism, syntax rule, and edge case that exists within this topic so I have a complete mental inventory. Do not hide advanced concepts.
+2. ZERO Explanations: Do NOT explain what these concepts are, how they work, or why they exist. Save all 'First Principles' explanations strictly for when we dive into the specific sub-sessions.
+3. The Roadmap: End your response with a strictly numbered list of the 'Core Sub-sessions' that break this topic down into logical learning chunks.
+4. The Pause: Stop there. Do not teach the sub-sessions. Wait for me to explicitly say 'Let's begin Sub-session 1'.
+========================================================================================================================
+Your answer makes me more confused. Because you gave me 2 separate roadmaps. Which should I follow: The Complete Blueprint: 
+- The Complete Blueprint: Traits and Generics.
+- The Roadmap: Core Sub-sessions
+
+Update the prompt, I only want to get The Complete Blueprint: Traits and Generics.
+========================================================================================================================
+Ok. Based on the Complete Blueprint: Traits and Generics.
+Explain to me the first sub-session: Generic Type Parameters (<T>, <T, U>)
+========================================================================================================================
+Now we move to Generic Functions (fn name<T>(arg: T)).
+========================================================================================================================
+Ok. We move to the next sub-session: Generic Structs & Enums (struct Box<T>, enum Option<T>)
+========================================================================================================================
+Next we move to the Generic Methods (impl<T> Struct<T>).
+========================================================================================================================
+Hold on. I have this code:
+struct Container {
+    age: i32,
+}
+
+impl Container {
+    fn get_something(&self) {
+        let b = self.age;
+    }
+}
+
+fn main() {
+    let b = Container { age: 12 };
+
+    b.get_something();
+}
+
+With the get_something function, I receive the &self. Why can I use the self inside the function?
+========================================================================================================================
+Ok. Now we're back to the next sub-session: Monomorphization.
+========================================================================================================================
+We move to the next sub-session: Const Generics (<const N: usize>).
+========================================================================================================================
+Your explanation is quite abstract. It makes me so confused. Let's break your explanation into smaller pieces so I can understand it clearly.
+First of all, I want to ask about your verdict:
+Standard Generics are placeholders for Types (like i32 or String). But in systems programming, types are not the only things determined at compile time. Sizes are also determined at compile time.
+
+You said: "Sizes are also determined at compile time."
+Is this the concept that you noticed before, that the compiler must know exactly the size of the variable that lives inside the stack at compile-time?
+========================================================================================================================
+Ignore the Const Generics concept. Explain to me how the compiler handles the Standard Generics to satisfy the Rule of the Stack.
+========================================================================================================================
+Explain and give me an example of the verdict:
+Allow any type to be passed in here, but only if that type has a mathematically known size at compile time.
+========================================================================================================================
+Are you missing some technical? Because I don't find your argument convincing.
+First of all, I think Dynamically Sized Types do not exist.
+In your example, when we write the code: let my_slice: [i32] = [1, 2, 3];
+The IDE shows the error [E0277] immediately. We do not need the code: store_data(my_slice); 
+to prove the concept.
+========================================================================================================================
+So this is extractly confusion for me:
+As you noticed about: T is strictly Sized. 
+It avoids passing Dynamically Sized Types into the generic.
+But we cannot pass naked Dynamically Sized Types into the generic. Because a DST can never exist naked on the Stack. It must always be hidden behind a Pointer. So we can not initialize it and pass it to a function. 
+Why should we guard against the impossible?
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Traits (Behavioral Interfaces) +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Now we move to the Traits session.
+First, we start with the Trait Definition sub-session.
+========================================================================================================================
+Next, we move to the next sub-session: Trait Implementation.
+========================================================================================================================
+We move to the next sub-session: Default Method Implementations.
+Remember, you should explain with the First Principle.
+========================================================================================================================
+We move to the next sub-session: Trait Derivation (#[derive(Debug, Clone, PartialEq)]).
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Trait Bounds & Constraints +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Now we move to the next session: Trait Bounds & Constraints.
+========================================================================================================================
+First, explain the overall concept of the Trait Bounds & Constraints using the First Principle.
+========================================================================================================================
+We move to the next sub-session: Inline Trait Bounds (fn name<T: Trait>(arg: T)).
+========================================================================================================================
+We move to the next sub-session: Multiple Trait Bounds (<T: + TraitA TraitB>).
+========================================================================================================================
+We move to the next sub-session: The where Clause (where T: TraitA, U: TraitB).
+========================================================================================================================
+With this code: <Option<T>: Debug>
+Which use case do you want to refer to? Give me an example.
+========================================================================================================================
+I have a confusion:
+In Rust, we not only restrict the naked T, but we can also restrict the wrapper Option<T>. Right?
+It confuses me because we restrict the T because the T can be any type. But why should we restrict the wrapper Option<T>, because it is a built-in unit, and it has its own ability without a bound trait?
+========================================================================================================================
+So I need you to confirm with me some verdicts:
+The generic concept is the key for implementing the bound for wrapper: Option<T>.
+Because Option can receive the type parameter, we can restrict it.
+And every Struct or Enum that can receive the type parameter can be restricted by a trait bound.
+
+Right?
+========================================================================================================================
+I need you to confirm another verdict:
+Without a trait bound, passing only a naked type parameter, like T, to the function does not make much sense. Right? Because the main feature of the function is action, it needs to do something; it is a verb. And we can not do almost anything with a naked T because the compiler 
+does not know any ability of it.
+So, constantly in the code, the generic always comes with a trait bound. Right?
+========================================================================================================================
+We move to the next sub-session: Struct/Enum-Level Bounds vs. impl-Level Bounds.
+========================================================================================================================
+We move to the next sub-session: Conditional Method Implementations (impl<T: Trait> Struct<T>).
+========================================================================================================================
+What about the code you gave me: impl<T: Cacheable> Cacheable for Option<T>.
+It seems like familiar with Conditional Method Implementations.
+========================================================================================================================
+We move to the next sub-session: Argument Position impl Trait (fn name(arg: impl Trait)) and its limitations.
+========================================================================================================================
+We move to the next sub-session: Return Position impl Trait (-> impl Trait) and the Single Concrete Type restriction.
+========================================================================================================================
+With this code, I have some questions:
+std::iter::Filter<std::iter::Map<std::vec::IntoIter<i32>, fn(i32) -> i32>, fn(&i32) -> bool>
+
+Why don't we import the Filter rather than write the full path: std::iter::Filter.
+And what is the type: fn(i32) -> i32. When will I learn about it?
+========================================================================================================================
+So in the reality code, if a function has the return type: Filter<Map<IntoIter<i32>, fn(i32) -> i32>, fn(&i32) -> bool>. We always replace it with: impl Iterator<Item = i32>. And the Return Position impl Trait concept will be used often in the code. Right?
+========================================================================================================================
+Hold on. I think the Return Position impl Trait concept is overloading for me. Because it covers many concepts that I have not learned. So we will come back to this concept later.
+Are you ok?
+========================================================================================================================
+Hold on. I think you are missing a critical technical aspect. Why have you not mentioned the combination between Trait and Generic to me?
+What about the Trait with generic:
+trait Engine<T> {
+    
+}
+========================================================================================================================
+Aha. So you are not missing anything. You will cover this concept later in the main session:
+Advanced Trait Architecture
+Right? 
+========================================================================================================================
+You just noticed:
+V. Advanced Trait Architecture
+
+Associated Types (type Name = Type; inside a trait)
+
+Generic Associated Types (GATs)
+
+Associated Constants (const NAME: Type; inside a trait)
+
+Super-traits (trait Sub: Super { ... })
+
+Blanket Implementations (impl<T> TraitA for T where T: TraitB)
+
+Fully Qualified Syntax / Disambiguation (<Type as Trait>::method(&instance))
+
+The Orphan Rule (Coherence rules for external traits and external types)
+
+Operator Overloading (std::ops)
+
+I do not see the Generic Traits session. And when I read the built-in Rust code, I do not see Generic Traits appear. So, is the Generic Traits concept rarely used in reality?
+========================================================================================================================
+The concept of this code makes me confused: 
+trait Add<Rhs = Self> {
+    type Output;
+    fn add(self, rhs: Rhs) -> Self::Output;
+}
+
+Explain it to me in more detail. What does the syntax 'Rhs = Self' mean?
+========================================================================================================================
+You should confirm with me:
+This is just the basics of the default concept in all programming languages. If we do explicitly pass a specific argument, the compiler will implicitly use the default value. Right? 
+
+The Rhs is not required as well. We can do the same with the code:
+trait Add<T = Self> {
+    type Output;
+    fn add(self, rhs: T) -> Self::Output;
+}
+Right?
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Dynamic Dispatch & Type Erasure ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ok. We should suppress our curiosity about the Advanced Trait Architecture concept and follow the standard roadmap.
+Now we move to the main session: Dynamic Dispatch & Type Erasure.
+You broke this session into this list of sub-sessions:
+Trait Objects (&dyn Trait, Box<dyn Trait>)
+
+Dynamic Dispatch vs. Static Dispatch
+
+Virtual Method Tables (v-tables)
+
+Object Safety Rules (when a Trait can or cannot become a dyn Trait)
+
+Double-check the list to ensure that you do not miss any critical technical aspects. If you realize you are missing something important, update the list.
+========================================================================================================================
+Hold on. I have another confusion. I have this code:
+struct Student {
+    a: i32,
+}
+
+impl<T> Student {
+    fn check_sum(&self, a: T) {}
+}
+
+Why do I get the warning from the IDE:
+the type parameter `T` is not constrained by the impl trait, self type, or predicates [E0207]
+unconstrained type parameter
+========================================================================================================================
+Ok. Now we go through to each sub-session in the Dynamic Dispatch & Type Erasure session.
+First, we deep-dive into The Architectural Split: Static Dispatch vs. Dynamic Dispatch.
+Remember, explain to me using the First Principle.
+========================================================================================================================
+As you noticed: Go put the actual Noun somewhere else.
+So, the actual Noun will be stored in the Heap when they are initialized at runtime. Right?
+========================================================================================================================
+Give me the use-case list for Box<dyn Trait> and &dyn Trait. Give me the most complete list you can.
+&dyn Trait and Box<dyn Trait> seem to solve the same problem. So when do we use &dyn Trait and when do we use Box<dyn Trait>?
+========================================================================================================================
+I have a very confused code:
+trait Shape {
+    fn print(&self);
+    fn draw(&self);
+}
+
+struct Circle {}
+
+struct Square {}
+
+impl Shape for Circle {
+    fn print(&self) {
+        todo!()
+    }
+
+    fn draw(&self) {
+        todo!()
+    }
+}
+
+impl Shape for Square {
+    fn print(&self) {
+        todo!()
+    }
+
+    fn draw(&self) {
+        todo!()
+    }
+}
+
+fn print_area(shape: &dyn Shape) {}
+
+fn print_area_generic<T: Shape>(shape: T) {}
+
+fn main() {
+    print_area(&Circle {});
+    print_area(&Square {});
+    print_area_generic(Circle {});
+    print_area_generic(Square {});
+}
+
+Why do we need the function: fn print_area(shape: &dyn Shape) {}
+When the function: fn print_area_generic<T: Shape>(shape: T) {} does the same thing.
+========================================================================================================================
+So the verdict that you noticed me before was unnecessary:
+1. Universal Function Parameters (Dependency Injection)
+If a function just needs to read or trigger a method, it should never demand ownership.
+
+Example: fn print_area(shape: &dyn Shape). You can pass it a &Circle or a &Square. It calculates the area, prints it, and finishes. The original Circle stays safely owned by the calling function on the Stack. Zero heap allocation required.
+
+Because the function: fn print_area(shape: &dyn Shape) can be replaced by the function: fn print_area_generic<T: Shape>(shape: T) {} totally. Right?
+If I am wrong, prove it.
+========================================================================================================================
+So, the key questions:
+When do we use <T: Trait> and when do we use &dyn Trait?
+========================================================================================================================
+Back to your answer about the difference of use case between Box<dyn Trait> and &dyn Trait.
+The Use Cases for Box<dyn Trait> (The Owner)
+1. Heterogeneous Collections (The UI / ECS Pattern)
+2. The Factory Pattern (Escaping the impl Trait trap)
+3. The Strategy / State Pattern (Pluggable Architecture)
+4. The Universal Error Handler (Box<dyn std::error::Error>)
+
+Part 2: The Use Cases for &dyn Trait (The Observer)
+1. Universal Function Parameters (Dependency Injection)
+2. Heterogeneous Slices / Arrays
+3. Fallback/Default References
+
+For each use case, provide example code and explain why we cannot use the other one.
+========================================================================================================================
+With the first use case: 1. Heterogeneous Collections (UI / ECS Pattern)
+Give me the detailed code example. I need the code to create the Button and store it in the window. And the code will fail if we use &dyn Trait.
+========================================================================================================================
+So, what happens when we use Box<&dyn Trait>?
+And do we use Box<&dyn Trait> constantly in code?
+========================================================================================================================
+Ok. We move to the Sub-session 3: Virtual Method Tables (v-tables).
+========================================================================================================================
+We move to the next sub-session: Object Safety Rules
+========================================================================================================================
+Ok. Now we move to the next sub-session: The Escape Hatch (Downcasting & The Any Trait)
+========================================================================================================================
+Now I want to ask about a concept you mentioned earlier: Turbofish (Generics).
+Explain it to me.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Advanced Trait Architecture ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+We are now starting the Advanced Trait Architecture session. You must follow this exact strict protocol:
+1. The Complete Blueprint: Provide a strictly numbered, 100% comprehensive list of every topic, mechanism, syntax rule, and advanced edge case within this session. This single list will act as both my complete mental inventory and my step-by-step roadmap. Do not hide advanced concepts.
+2. ZERO Explanations: Do NOT explain what these concepts are, how they work, or why they exist. Save all 'First Principles' explanations strictly for when I ask about a specific numbered item.
+3. The Pause: Stop there. Do not teach the items. Wait for me to explicitly say 'Let's begin item 1'.
+========================================================================================================================
+Ok. We move to the first sub-session: Associated Types (trait Trait { type Output; }).
+========================================================================================================================
+I already see this syntax: Iterator<Item = i32>.
+Explain it to me. 
+========================================================================================================================
+Ok. Now we move to the next sub-session: Generic Traits (trait Trait<T> { ... })
+========================================================================================================================
+I think Associated Type is superfluous. We can combine Generic Traits and Turbofish, or use Type Annotation, to achieve the same concept with Associated Type. Right?
+========================================================================================================================
+You already noticed the Consumer Syntax (Item = i32).
+But when you give me the code: fn calculate_distance<G: Graph>(graph: G, start: G::Node, end: G::Node) { ... }
+
+You do not pass the type for the Graph trait.
+Explain to me.
+========================================================================================================================
+We move to the next sub-session: Default Type Parameters & Operator Overloading (trait Trait<T Self>, std::ops)
+========================================================================================================================
+I see that the next sub-session: Generic Associated Types (GATs) (trait Trait { type Output<'a>; }) is related to the Lifetime concept. Right?
+If that's the case, ignore it. I will save it for the Lifetime session.
+========================================================================================================================
+Ok. We move to the next sub-session: Associated Constants (trait Trait { const NAME: Type; })
+========================================================================================================================
+This code you gave me is wrong:
+trait BlockCipher {
+    // We force the algorithm to declare its block size.
+    const BLOCK_SIZE: usize;
+}
+
+struct Aes128;
+impl BlockCipher for Aes128 {
+    const BLOCK_SIZE: usize = 16;
+}
+
+// We use the Associated Constant to physically carve out Stack memory!
+fn allocate_buffer<T: BlockCipher>() {
+    // The compiler reads T::BLOCK_SIZE, knows it is 16, 
+    // and carves exactly 16 bytes on the Stack.
+    let mut buffer = [0u8; T::BLOCK_SIZE]; 
+}
+
+The compiler warns on T::BLOCK_SIZE that:
+constant expression depends on a generic parameter
+Note: this may fail depending on what value the parameter takes
+========================================================================================================================
+Ok. We move to the next sub-session: Super-traits / Trait Dependencies (trait Sub: Super { ... })
+========================================================================================================================
+Ok. We move to the next sub-session: Fully Qualified Syntax / Method Disambiguation (<Type Trait as>::method(&instance))
+========================================================================================================================
+Ok. We move to the next sub-session: Blanket Implementations (impl<T> TraitA for T where T: TraitB)
+========================================================================================================================
+Ok. We move to the next sub-session: Coherence & The Orphan Rule (Mathematical boundaries for implementing external traits on external types)
+========================================================================================================================
+Ok. We move to the next sub-session: Marker Traits & Auto Traits (Sized, Send, Sync, Unpin — Traits with zero methods).
+========================================================================================================================
+Ok. Now I have clearly understood the Traits and Generics. Before moving to the next main session. I want to take a while to ask you some bonus questions about some confusion that is not related to any certain session of Traits and Generics. Are you ready?
+========================================================================================================================
+As you noticed earlier, Rust data types fall into two distinct categories based on how they behave in physical memory: Sized Types and Dynamically Sized Types.
+First of all, explain to me: What are the Sized Types and what are the Dynamically Sized Types?
+========================================================================================================================
+So, what type is String and Box<>? Are they Sized Types or Dynamically Sized Types?
+========================================================================================================================
+Ok. Now explain to me about the Sized Trait (and ?Sized syntax).
+========================================================================================================================
+So give me the list of use cases for the?Sized syntax.
+And do we use it constantly in the code?
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Lifetimes and Borrow Checker +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ok. I think I have already finished the main session on Traits and Generics. 
+Next, I want to move the 1 of 2 session: Closures or Lifetimes and Borrow Checker.
+Which should I learn first? If one of them depends on the other, I need to learn the other first. But if they are isolate with each other. I want to learn Lifetimes and Borrow Checker first.
+========================================================================================================================
+I already understood the first and second sub-sessions.
+So we start from the third sub-session: The Lifetime Problem (Dangling Pointers): Why the compiler hallucinates and panics.
+========================================================================================================================
+Ok. We move to the next sub-session: Lifetime Annotations (<'a>): How to cure the compiler's hallucinations.
+========================================================================================================================
+Hold on, as usual, at the start of every new session, I am very confused. Now I will give you each confusion of me, then explain it to me, right?
+========================================================================================================================
+I already understood about Ownership and References, but I need you to confirm to me some verdicts:
+1. The rule of the lifetime of Ownership and References is different. Right?
+- The Ownership and the data it holds will be destroyed when the stack ends.
+- The References will be deleted after the latest line of code using them.
+========================================================================================================================
+Now we compare 2 pieces of code:
+fn main() {
+    let string_owner = String::from("xyz");
+    let string_reference = &string_owner[1..2];
+}
+
+This code is easy to understand. The variable string_owner owns the data. After the main function finishes, string_owner is responsible for destroying the data on the Heap.
+
+But with the code:
+fn main() {
+    let a = "Hello";
+}
+
+Who is responsible for destroying the data after the main function finishes? Because a is just a &tr, it is a reference, and it does not have the responsibility to destroy data.
+========================================================================================================================
+Back to your example:
+fn main() {
+    let string1 = String::from("long string is long");
+    let result;
+
+    {
+        let string2 = String::from("xyz");
+        
+        // The compiler looks at `string1` and `string2`. 
+        // `string2` has the shortest life. Therefore, `'a` becomes the life of `string2`.
+        result = longest(string1.as_str(), string2.as_str());
+    } 
+    // `string2` is destroyed here! Therefore, `'a` ends here!
+
+    // FATAL COMPILER ERROR!
+    // The contract explicitly stated that `result` cannot outlive `'a`.
+    println!("The longest string is {}", result); 
+}
+
+The compiler does not accept this code. It warns that `string2` does not live long enough.
+
+But when I try with this code:
+fn main() {
+    let result;
+
+    {
+        // The compiler looks at `string1` and `string2`.
+        // `string2` has the shortest life. Therefore, `'a` becomes the life of `string2`.
+        result = longest("long string is long", "xyz");
+    }
+    // `string2` is destroyed here! Therefore, `'a` ends here!
+
+    // FATAL COMPILER ERROR!
+    // The contract explicitly stated that `result` cannot outlive `'a`.
+    println!("The longest string is {}", result);
+}
+
+The compiler accepts this code.
+
+So the string1.as_str() is different from "long string is long". Right?
+It confuses me because they are both &tr type, and the data are both "long string is long".
+========================================================================================================================
+As you noticed before, A pointer cannot exist without a lifespan.
+So the compiler will automatically expand a pointer with a filetime annotation. Right?
+========================================================================================================================
+You've misunderstood me. I do not overload with Lifetime Elision.
+I mean, when I write the code:
+fn main() {
+    let a = 23;
+    let b = &a;
+}
+
+The compiler will automatically inject a lifetime for b. Right? 
+========================================================================================================================
+I realize a magic concept, confirm to me whether it is true:
+With a reference, we have 2 different lifetimes:
+1. Non-Lexical Lifetimes: It is the time a reference lives inside a function.
+2. The <'a> in the signature of the function. This is the time that the data the reference refers to live.
+========================================================================================================================
+Explain to me about the: The Epiphany: The Overlap by code.
+========================================================================================================================
+Your explain make me more confused. You said that:
+If '_local_use <= 'a, the code compiles.
+But you said this also:
+Does the Execution survive as long as the Contract? (NLL >= 'a?)
+No. The inner block is smaller than the outer block. The overlap fails. If I compile this, entry will point to dead memory. I will halt the build.
+========================================================================================================================
+Ok. I reset my mind and forgot the terms that had confused me.
+Can you apply the Universal Mathematical Law to explain the signature of the function:
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() > y.len() { x } else { y }
+}
+
+Is 'a the Lifetime(Target) or Lifetime(Pointer)?
+========================================================================================================================
+Ok. Now we move to the next sub-session: Struct Lifetimes: Storing references inside Nouns. Officially.
+========================================================================================================================
+Now we move to the next sub-session: Lifetime Elision: The invisible rules that hide the boilerplate.
+========================================================================================================================
+We move to the next sub-session: The 'static Lifetime: The immortal memory bound.
+========================================================================================================================
+We move to the next sub-session:
+Generic Associated Types (GATs): (The missing pillar from our Traits session—Lifetimes inside Trait placeholders).
+========================================================================================================================
+Ok. Now we have some situations with lifetime:
+- Lifetime for function.
+- Struct lifetime.
+- Static lifetime.
+- Generic Associated Types.
+
+For each situation, provide all use cases and confirm whether we use that feature regularly in code.
+========================================================================================================================
+Ok. As usual, at the end of every session, there are some extra questions unrelated to the current session. Are you ready?
+========================================================================================================================
+Now I have this code:
+fn check(mut a: &str) -> &str {
+    a = "Hello1";
+    a
+}
+
+fn main() {
+    let x = String::from("Hello");
+    let b = x.as_str();
+    let y = check(b);
+    println!("{b}");
+    println!("{y}");
+}
+
+I want you to confirm with me that:
+When we pass a pointer to a function, the engine implicitly copies the passed pointer. In the code, when we pass b to the check function, the engine will copy b into a parameter. The same process applies when a function returns a pointer. Right?
+========================================================================================================================
+With the lifetime in the function signature, we gave me the example code:
+// THE CORRECT ARCHITECTURE
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() > y.len() { x } else { y }
+}
+
+fn main() {
+    let string1 = String::from("long string is long");
+    let result;
+
+    {
+        let string2 = String::from("xyz");
+
+        // The compiler looks at `string1` and `string2`.
+        // `string2` has the shortest life. Therefore, `'a` becomes the life of `string2`.
+        result = longest(string1.as_str(), string2.as_str());
+    }
+    // `string2` is destroyed here! Therefore, `'a` ends here!
+
+    // FATAL COMPILER ERROR!
+    // The contract explicitly stated that `result` cannot outlive `'a`.
+    println!("The longest string is {}", result);
+}
+
+But the code is not reality. Because I think we rarely use the inner block, as in your example. In the reality code, we can write the main function without inner block like this:
+fn main() {
+    let string1 = String::from("long string is long");
+    let result;
+
+    let string2 = String::from("xyz");
+
+    // The compiler looks at `string1` and `string2`.
+    // `string2` has the shortest life. Therefore, `'a` becomes the life of `string2`.
+    result = longest(string1.as_str(), string2.as_str());
+
+    // `string2` is destroyed here! Therefore, `'a` ends here!
+
+    // FATAL COMPILER ERROR!
+    // The contract explicitly stated that `result` cannot outlive `'a`.
+    println!("The longest string is {}", result);
+}
+
+So give me a reality code to prove the rule of the lifetime function.
+========================================================================================================================
+I have another confusing code:
+struct User {
+    age: i32,
+}
+
+fn check() -> &'static User {
+    let user = User { age: 12 };
+    &user
+}
+
+The compiler warn that:
+cannot return reference to local variable `user` [E0515]
+returns a reference to data owned by the current function
+
+Explain to me. This concept you never mentioned before.
+========================================================================================================================
+Now I have the code:
+// THE CORRECT ARCHITECTURE
+struct User {
+    age: i32,
+}
+
+fn check(u: User) -> &'static User {
+    &u
+}
+
+The compiler warns that:
+cannot return reference to function parameter `u` [E0515]
+returns a reference to data owned by the current function
+
+Explain to me.
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Closure ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Now we move to the next main session: Closures.
+This is the list of sub-sessions that I got from the roadmap:
+1. Nested Functions
+2. Intro to Closures
+3. Closure Shortcut
+4. The Fn Trait Hierachy
+5. Closures that Capture References
+6. Closures with Ownership
+7. The move keyword
+8. The unwrap_or_else method
+9. Define a method that Accepts a Closure
+10. The String.retain method
+11. The Fn Trait
+12. Passing in a Function to Fn Trait Parameter
+
+Verify the list and create our own comprehensive list.
+========================================================================================================================
+Ok. We start with the first sub-session: The Origin: Nested Functions vs. Closures.
+========================================================================================================================
+I immediately got confused by the first item: The Sterile Boundary: Nested Functions.
+
+Because I know we can do it easily in JS, Python,...
+A nested function can refer to all variables in the outside function. That is obvious.
+Which mechanism prevents Rust from doing it?
+========================================================================================================================
+Ok. We move to the next sub-session: The Anatomy: Syntax and Type Inference.
+========================================================================================================================
+Ok. We move to the next sub-session: The Physical Capture: Borrowing the Environment.
+========================================================================================================================
+Ok. Now we move to the next sub-session: The Forced Transfer: Ownership and the move Keyword.
+========================================================================================================================
+Ok. We move to the next sub-session: The Engine: The Fn Trait Hierarchy
+========================================================================================================================
+Now we move to the next sub-session: Higher-Order Architecture: Accepting Closures.
+========================================================================================================================
+So, confirm to me:
+If I want to design a function or a struct that accepts closures, I must use Generic Trait Bounds. It is the only way. Right?
+========================================================================================================================
+I have a confusion:
+You mentioned that Lifetimes are contagious.
+In your example code:
+// 1. The Struct becomes Generic over type F.
+struct Cacher<F> 
+where 
+    F: Fn(u32) -> u32 
+{
+    calculation: F,
+    cached_result: Option<u32>,
+}
+
+impl<F> Cacher<F> 
+where 
+    F: Fn(u32) -> u32 
+{
+    fn new(calculation: F) -> Cacher<F> {
+        Cacher {
+            calculation,
+            cached_result: None,
+        }
+    }
+
+    fn get_value(&mut self, arg: u32) -> u32 {
+        // We execute the stored Closure!
+        let result = (self.calculation)(arg);
+        self.cached_result = Some(result);
+        result
+    }
+}
+
+The calculation field is a closure type. And Closure is implicitly a Struct that holds a reference with a lifetime. However, in your example, I do not see the lifetime. Why?
+========================================================================================================================
+I have another confusion code that is not related to the current session:
+struct Student<'a, 'b> {
+    name: &'a str,
+    male: &'b str,
+}
+
+What about a Struct with 2 lifetimes?
+========================================================================================================================
+You just mentioned before:
+Fn / FnMut / FnOnce dictates what happens INSIDE the call method.
+So if I want to define one of three kinds of closures, I must write the body of the closure appropriate to that type. Right?
+If my verdict is right, with each type, give me an example.
+========================================================================================================================
+I have a confusion code:
+fn requires_fn<'a, F>(closure: F)
+where
+    F: Fn(&'a str) -> &'a str,
+{
+    let result;
+    {
+        let name = String::from("Dat");
+        result = closure(name.as_str());
+    }
+}
+
+Why does the compiler warn me:
+`name` does not live long enough [E0597]
+borrowed value does not live long enough
+========================================================================================================================
+I think the Fatal Error 2: The Scope of result is not correct.
+Because I have this code:
+fn longest<'a>(x: &'a str) -> &'a str {
+    x
+}
+
+fn main() {
+    let result;
+
+    {
+        let string1 = String::from("long string is long");
+        result = longest(string1.as_str());
+    }
+}
+
+And it works well.
+========================================================================================================================
+Ok. Now we move to the next sub-session:
+The Ecosystem: Standard Library Applications
+========================================================================================================================
+Ok. Now we move to the next sub-session:
+The Fallback: Function Pointers (fn vs Fn)
+========================================================================================================================
+I have a code:
+fn get_even_numbers() -> Filter<IntoIter<i32>, fn(&i32) -> bool> {
+    vec![1, 2, 3, 4, 5].into_iter().filter(|n| n % 2 == 0) // The compiler knows the monstrous type, but hides it.
+}
+
+And the definition of the filter function: 
+fn filter<P>(self, predicate: P) -> Filter<Self, P>
+where
+    Self: Sized,
+    P: FnMut(&Self::Item) -> bool,
+{
+    Filter::new(self, predicate)
+}
+
+As I can see, the filter function returns Filter<Self, P>, and P is a FnMut. But when defining the return type for get_even_numbers(), I must use fn(&i32) -> bool.
+Explain to me.
+========================================================================================================================
+Ok. Now is the moment we move to the session that we have already been holding for a long time: Return Position impl Trait (-> impl Trait) and the Single Concrete Type restriction
+========================================================================================================================
+Ok. I understand all the concepts about closure clearly. Now I want you to sum up for me some questions:
+- Do we use closure constantly in the code?
+- Which use case do we use closure in reality? Give me the comprehensive list. 
+The main feature of closure is when we want to capture the surrounding variable, or when we want to pass a function into a function. 
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Macro ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Now we move to the next main session: Macros and Metaprogramming.
+This is the list of sub-sessions that I got from the roadmap:
+1. Declarative Macros with macro_rules!
+2. Procedural Macros and Custom Derive
+3. Domain-Specific Languages (DSLs)
+
+Verify the list and create our own comprehensive list.
+========================================================================================================================
+Ok. We move to the first sub-session: The Abstract Syntax Tree (AST) & Code that Writes Code.
+========================================================================================================================
+Ok. We move to the next sub-session: The Engine: macro_rules! and Token Types
+========================================================================================================================
+Ok. We move to the next sub-session: The Loop: Repetition and Recursion.
+========================================================================================================================
+Why does the vec macro receive the token in a [] rather than a ()?
+Explain to me.
+========================================================================================================================
+Ok. We move to the next sub-session: The Lexical Shield: Macro Hygiene.
+========================================================================================================================
+Ok. We move to the next sub-session: The Physical Boundary: proc-macro and TokenStream.
+========================================================================================================================
+Ok. We move to the next sub-session: Procedural Type A: Custom Derive.
+========================================================================================================================
+Ok. We move to the next sub-session: Procedural Type B: Attribute-like Macros.
+========================================================================================================================
+Ok. We move to the next sub-session: Procedural Type C: Function-like Macros.
+========================================================================================================================
+Ok. We move to the next sub-session: Domain-Specific Languages (DSLs).
+========================================================================================================================
+As far as I know, we rarely write our own macros in the code. It seems like macro was born for developers creating libraries for people to reuse. Right?
+========================================================================================================================
+An extra question that is not related to the current session:
+I want to ask about the 'as' keyword. Explain it to me. Which use case do we use it for? 
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Futures and Async/Await +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Now we move to the next main session: Futures and Async/Await Paradigm.
+I do not have any idea about the list of sub-sessions in this main session.
+Give me the comprehensive list.
+========================================================================================================================
+It seems that the concept of Futures and Async/Await Paradigm is closely related to Concurrency and Parallelism. Right?
+========================================================================================================================
+Ok. We move to the first sub-session: OS Threads vs. Asynchronous I/O.
+========================================================================================================================
+We move to the next sub-session: The Future Trait and Poll.
+========================================================================================================================
+Ok. We move to the next sub-session: The Missing Runtime (Executors & Reactors).
+========================================================================================================================
+We move to the next sub-session: The Syntactic Illusion.
+========================================================================================================================
+The concept became more complex and abstract. It makes me so confused. So I will split it into small parts and try to understand each part clearly. I will give you each part, then you will confirm or explain it to me. Are you ready?
+========================================================================================================================
+You should confirm the process between the Executor and the Reactor:
+- The Executor will take the Future from the queue, then call poll() on it. If the status is pending, the Executor forwards the Future to the Reactor.
+- Reactor will sit in the background, observe the process: status of Future change from pending to ready.
+- When the status changes to ready completely, the Reactor will send the Future back to the Executor. The Executor will call poll() again and receive the Future's ready status. And the Executor ends the process.
+
+Right?
+========================================================================================================================
+Ok. You already covered the single asynchronous process. But what happened when we have the nested process, as you noticed before:
+async fn process_file() {
+    let data = download().await; // Yield Point 1
+    save(data).await;            // Yield Point 2
+}
+
+In this situation, the flow between the Executor and the Reactor became more complex and hard to understand. As you code, you gave me:
+The child Future will call the poll() function inside the poll () function of the parent Future. So, how does the Executor handle the Future that is nested inside the Future?
+Explain to me step by step in as much detail as you can. 
+========================================================================================================================
+Ok. We move to the next sub-session: The Physical Anchor: Pin and Unpin.
+========================================================================================================================
+This sub-session is an overload for me. I do not understand anything you explain.
+So again, I must split this complex concept into small parts and ask you to explain each part to me. Are you ready?
+========================================================================================================================
+First of all, I want to clarify the Ownership, Pointer, and Memory RAM Address.
+Is RAM divided into two parts: the address and the value it stores at that address?
+========================================================================================================================
+Now I have this code:
+struct Container {
+    array: [i32; 5],
+}
+
+fn main() {
+    let a = Container {
+        array: [1, 2, 3, 4, 5],
+    };
+}
+
+Are a and its field: the array stored in the same address. 
+If they are stored in the same address, how can the compiler refer to them when we type a or a.array?
+Explain and visualize it to me.
+========================================================================================================================
+So with this code:
+struct Container {
+    a: i32,
+    b: i16,
+}
+
+fn main() {
+    let container = Container { a: 12, b: 23 };
+
+    let con_refer = &container;
+    let a_refer = &container.a;
+}
+
+Are con_refer and a_refer the same value? Prove by printing them. 
+========================================================================================================================
+Now I have this code:
+struct Student {
+    age: i32,
+}
+
+struct Class {
+    s1: Student,
+    s2: Student,
+}
+
+fn main() {
+    let student1 = Student { age: 12 };
+    let student2 = Student { age: 11 };
+    let class = Class {
+        s1: student1,
+        s2: student2,
+    };
+
+    let s1 = class.s1;
+    let class1 = class;
+
+}
+
+Why I got an error: Value used after being moved in the line:
+let class1 = class;
+I just moved the s1, not the whole class struct.
+
+And if the class is moved. Why can I still access s2: let s2 = class.s2;
+========================================================================================================================
+Now back to the confused code you gave me before:
+struct CrossAwaitState {
+    array: [i32; 1024],
+    reference: *mut [i32; 1024], // Physically points directly to the `array` field above!
+}
+
+The type of reference is so weird. If it is a pointer, it must start with the & symbol. Explain to me.
+========================================================================================================================
+Now we come to another verdict make me confused:
+In standard Rust, moving data in RAM is completely trivial. If you pass a struct into a function, or push it into a Vec, or if the Executor swaps it around, the compiler copies the bytes to a brand new memory location and invalidates the old one.
+
+Is this code one use case of 'moving data in RAM':
+struct Student {
+    age: i32,
+}
+
+fn main() {
+    let student = Student { age: 12 };
+    let student1 = student;
+}
+
+Explain to me exactly what 'moving data in RAM' is. Visualize it as well.
+========================================================================================================================
+Now we come to the most confusing concept: The State Machine.
+You just noticed it in 2 pieces of code:
+enum ProcessFileStateMachine {
+    Start,
+    WaitingForDownload(DownloadFuture),
+    WaitingForSave(SaveFuture),
+    Done,
+}
+
+and:
+
+struct CrossAwaitState {
+    array: [i32; 1024],
+    reference: *mut [i32; 1024], // Physically points directly to the `array` field above!
+}
+
+So what exactly is the object you refer to? Is it the Struct that implements the Future trait? And where is it stored?
+Explain to me in as much detail as possible.
+========================================================================================================================
+Now, come back to the code you gave me before. You said that the async function:
+ async fn process_file() {
+    let data = download().await; // Yield Point 1
+    save(data).await;            // Yield Point 2
+}
+
+The compiler will translate it to:
+// 1. The compiler invents an Enum to track the function's progress.
+// Every `.await` becomes a new State variant!
+enum ProcessFileStateMachine {
+    Start,
+    WaitingForDownload(DownloadFuture),
+    WaitingForSave(SaveFuture),
+    Done,
+}
+
+// 2. It implements the Future trait for this Enum.
+impl Future for ProcessFileStateMachine {
+    type Output = ();
+
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+        
+        // 3. The Executor turns the crank! We match on our current state.
+        loop {
+            match &mut *self {
+                
+                State::Start => {
+                    // We initiate the download and advance the state.
+                    let download_fut = download();
+                    *self = State::WaitingForDownload(download_fut);
+                }
+                
+                State::WaitingForDownload(fut) => {
+                    // This is the expanded `.await`! We poll the inner future.
+                    match fut.poll(cx) {
+                        Poll::Ready(data) => {
+                            // It finished! Advance to the next `.await` point.
+                            let save_fut = save(data);
+                            *self = State::WaitingForSave(save_fut);
+                        }
+                        Poll::Pending => {
+                            // The inner future is stuck. WE MUST YIELD THE CPU.
+                            return Poll::Pending; 
+                        }
+                    }
+                }
+                
+                State::WaitingForSave(fut) => {
+                    match fut.poll(cx) {
+                        Poll::Ready(_) => {
+                            *self = State::Done;
+                            return Poll::Ready(()); // The whole function is finished!
+                        }
+                        Poll::Pending => return Poll::Pending,
+                    }
+                }
+                
+                State::Done => panic!("Future polled after completion!"),
+            }
+        }
+    }
+}
+
+It makes sense to me. But now you give me another structure of a State Machine:
+// 2. THE COMPILER'S TRUE GENERATED OBJECT
+enum CrossAwaitStateMachine {
+    // State 1: The function hasn't started yet. No variables exist.
+    Unresumed,
+    
+    // State 2: The Yield Point.
+    // The compiler physically embeds the 'Struct' directly inside this Enum variant!
+    Suspend0 {
+        array: [i32; 1024],
+        reference: *mut i32, // The self-referential raw pointer
+        future_being_awaited: SomeOtherIoFuture,
+    },
+    
+    // State 3: The function is finished.
+    Returned,
+}
+
+It makes me confused. Is the code you gave me before not real?
+And now give me the exactly translated code if my function is:
+ async fn process_file() {
+     let mut array = [0; 1024];      // 1. Create a local array
+    let reference = &mut array;
+    let data = download().await; // Yield Point 1
+    save(data).await;            // Yield Point 2
+    reference[0] = 42; 
+}
+========================================================================================================================
+Now we come to the final question:
+Why do we need to pin the State Machine? I do not see it move.
+And explain the concept: creates a local variable and borrows it across an .await boundary.
+========================================================================================================================
+Your explanation is not reasonable. Because you already mentioned before:
+ At this exact nanosecond, task_to_run is just a standard variable. The Enum is physically constructed on the OS Thread's Stack in the Unresumed state. It takes up a few kilobytes of RAM.
+So when we pass it to tokio::spawn(), it just is in the Unresumed state. At that moment, it is not a self-referential pointer.
+========================================================================================================================
+Your explanation is still not reasonable. First of all, the code you gave me:
+// 1. Create the Future on the Stack (State: Unresumed)
+let mut my_task = process_file(); 
+
+// 2. Poll it ONCE. 
+// It transitions to `Suspend0`. The self-referential pointers are created!
+my_task.poll(); 
+
+// 3. Move it to the Heap! 
+// The bytes are copied, but the pointers are now corrupted!
+let boxed_task = Box::new(my_task); 
+
+// 4. Poll it again. FATAL CRASH.
+boxed_task.poll();
+
+It was really reluctant. The code is exactly what the Executor does with the State Machine. You have also stated that: the Executor is responsible for calling the poll() function. So the code you gave me is not real.
+And when the Executor calls poll() for the first time, the State Machine is already in a fixed position on the Heap and never moves. So why do we need Pin?
+========================================================================================================================
+So, I realize that the code you gave me:
+// Assume poll just takes &mut self
+fn malicious_executor() {
+    // 1. Create two identical Tasks on the Heap
+    let mut task_a = Box::new(process_file());
+    let mut task_b = Box::new(process_file());
+
+    // 2. Poll Task A. 
+    // It is on the heap! It transitions to Suspend0. 
+    // It creates a self-referential pointer pointing to Task A's heap address.
+    task_a.poll(); 
+
+    // 3. THE EXPLOIT (The Silent Move)
+    // We swap the bytes inside Box A with the bytes inside Box B!
+    std::mem::swap(&mut *task_a, &mut *task_b);
+
+    // 4. THE FATAL CRASH
+    // The data that was in Task A is now sitting in Task B's heap address.
+    // But its internal pointer STILL points to Task A's address!
+    // Memory is corrupted.
+}
+
+It seems like you're trying to give me some kind of code that's familiar with the Executor's code. Because the Executor is just a library, of course, it has its own code. And the code you give me simulates the process, the Executor moves the state machine to the heap, and calls poll() on it. Right?
+========================================================================================================================
+When you explain to me the concept:
+Creates a local variable and borrows it across an .await boundary.
+You mentioned that:
+When an async function hits an .await point and returns Poll::Pending, it yields control to the Executor. To the Operating System, the function has "returned." Therefore, the Operating System physically destroys the function's Stack memory.
+
+If I'm not mistaken, you are referring to when we return Poll::Pending from poll () when the Executor calls poll(). I think poll() will be executed in the Stack like every normal function, so the function you refer to in this sentence is the poll() function:
+Therefore, the Operating System physically destroys the function's Stack memory.
+
+Because the Executor will call poll() multiple times, we must keep its local variables by wrapping them and storing them on the Heap. Right?
+========================================================================================================================
+Ok. I think I already understand the Futures and Async/Await Paradigm clearly. We will skip the sub-sessions 6 and 7 because I think it is an overload right now.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Những thứ nhảm nhí ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Now, as usual, at the end of every main session, I will ask you about any confusion that I encountered during the session. Are you ready?
+========================================================================================================================
+Now we come to the concept:
+When we pass a pointer to a generic. Example code:
+let mut val: u8 = 5;
+///
+/// // Since `val` doesn't care about being moved, we can safely create a "facade" `Pin`
+/// // which will allow `val` to participate in `Pin`-bound apis  without checking that
+/// // pinning guarantees are actually upheld.
+/// let mut pinned: Pin<&mut u8> = Pin::new(&mut val);
+
+You do not mention this concept before. So, the pointer is a type as well. Right?
+========================================================================================================================
+Now explain to me about the syntax: <'_>
+========================================================================================================================
+This is a new concept. I have thought that we only specify the lifetime when we define the struct. Because this code works well:
+struct User<'a> {
+    name: &'a str,
+}
+
+// If we just want to print the user, we don't care what the lifetime is named.
+// We just use <'_> to satisfy the compiler's rule that 'User' requires a generic parameter.
+fn print_user(user: &User) {
+    println!("User is: {}", user.name);
+}
+
+Why do we need to set the lifetime?
+========================================================================================================================
+Now I have this code:
+enum Engine {
+    Moto,
+    Car(i32),
+    Bike { x: i32, y: i32 },
+}
+
+fn main() {
+    let engine = Engine::Car(23);
+    let ref_engine = &engine;
+    match ref_engine {
+        Engine::Moto => {}
+        Engine::Car(_) => {}
+        Engine::Bike { .. } => {}
+    }
+}
+
+Why can we match with a pointer. Does match concept will auto de-reference any pointer?
+========================================================================================================================
+Now I have this code:
+trait Run {
+    fn check(self: i32);
+}
+
+I got the error: 
+invalid `self` parameter type: `i32` [E0307]
+Note: type of `self` must be `Self` or a type that dereferences to it
+
+Explain it to me.
+========================================================================================================================
+Now we come to this code:
+enum Engine {
+    Moto,
+    Car(i32),
+    Bike { x: i32, y: i32 },
+}
+
+trait Run {
+    fn check(self);
+}
+
+impl Run for Engine {
+    fn check(self) {
+        todo!()
+    }
+}
+
+fn main() {
+    let box_engine = Box::new(Engine::Car(12));
+    box_engine.check();
+}
+
+Explain to me what happened behind the scenes. Why can a box call a check() function?
+========================================================================================================================
+So, at runtime, when we enter the check function, the self parameter will be an Engine instance. Right?
+========================================================================================================================
+Now, what happend when I change the code to this:
+enum Engine {
+    Moto,
+    Car(i32),
+    Bike { x: i32, y: i32 },
+}
+
+trait Run {
+    fn check(self: Box<Self>);
+}
+
+impl Run for Engine {
+    fn check(self: Box<Self>) {
+        todo!()
+    }
+}
+
+struct Student {
+    age: i32,
+}
+
+fn main() {
+    let box_engine = Box::new(Engine::Car(12));
+    box_engine.check();
+}
+
+We can still call box_engine.check(), but I think what happened behind the scenes has changed.
+Explain to me.
+========================================================================================================================
+Your explanation is not reasonable. The answer to the question "Does Box<Engine> implement a method called check?" is NO.
+We can see it explicitly. In the code, only the Engine struct implements the Run trait and has a check method. Call check on the box_engine is illegal.
+========================================================================================================================
+Now explain to me about the concept: dereference.
+What happened behind the scenes when we use the syntax: *pointer.
+========================================================================================================================
+Now I have the code that is similar to Mode A:
+struct Student {
+    age: i32,
+}
+
+fn main() {
+    let student = Student { age: 12 };
+    let ptr_student = &student;
+    let copy_student = *ptr_student;
+
+}
+
+But I got the error:
+cannot move out of `*ptr_student` which is behind a shared reference [E0507].
+
+Explain to me.
+========================================================================================================================
+Now I have this code:
+struct Student {
+    age: i32,
+}
+
+fn main() {
+    let a = Student { age: 12 };
+    let b = &a;
+    let c = &mut *b;
+}
+
+What happened behind the scenes when I write: let c = &mut *b;
+And why I got the error: Cannot borrow immutable local variable `*b` as mutable.
+========================================================================================================================
+You just mentioned a new concept: Reborrowing.
+Explain to me. And explain to me about your verdict:
+I want c to borrow the data through b for a little while. b will go to sleep. When c is done and destroyed, b will wake back up and resume its exclusive control.
+
+How long exactly is " a little while "?
+========================================================================================================================
+So, what happened when I wrote this code:
+let mut a = Student { age: 12 };
+let b = &mut a;
+let c = Pin::new(b);
+
+And imagine that I will move c to many places by passing through many functions. Because c is a struct, and it holds &mut *b inside it. So how long does b sleep?
+========================================================================================================================
+Now I have this code:
+struct Student<T> {
+    age: T,
+}
+
+fn main() {
+    let a = &32;
+    let student = Student { age: a };
+}
+
+What about the lifetime when we pass a pointer into a generic struct?
+========================================================================================================================
+Now, we return to the match pattern. I have this code:
+enum Engine {
+    Moto,
+    Car(i32),
+    Bike { x: i32, y: i32 },
+}
+
+fn main() {
+    let mut engine = Engine::Moto;
+    let c = &mut engine;
+    match &mut engine {
+        Engine::Moto => {}
+        Engine::Car(x) => {}
+        Engine::Bike { .. } => {}
+    };
+
+    *c = Engine::Car(12);
+}
+
+I got the error: cannot borrow `engine` as mutable more than once at a time [E0499].
+
+This error determines that when we use a match pattern with &mut T, we actually borrow a mutable pointer, even if we do not assign it to a variable. Right?
+========================================================================================================================
+Now give me the use case for the match pattern with &mut T. When do we need it? I can't figure out what it's for.
+========================================================================================================================
+Back to your previous answer, you confirm this when we use a match pattern with &mut T: we actually borrow a mutable pointer, even if we do not assign it to a variable.
+Similar to it, when we use this code:
+let mut engine = Engine::Moto;
+match engine {
+    Engine::Moto => {}
+    Engine::Car(x) => {}
+    Engine::Bike { .. } => {}
+};
+
+We actually move the engine as well. Right?
+========================================================================================================================
+Now I want to discuss the relationship between the Box and the pointer.
+When I create a new Pin, I write this code: 
+let a = 23;
+let b = Pin::new(Box::new(a));
+let c = Pin::new(&a);
+
+How can I pass both a pointer and a box into the new function?
+Which trait bound do they use to allow me to do that? 
+========================================================================================================================
+So, what happened when we dereference the Box?
+let student = Student { age: 12 };
+let b = Box::new(student);
+let c = *b;
+========================================================================================================================
+Now, give me a real-world use case for the dereference concept.
+The example you gave me:
+let age = 25;
+let ptr = &age;     // ptr holds the address of age
+let my_copy = *ptr; // The CPU travels to the address and READS the data
+
+It does the same thing with this code:
+let age = 25;
+let my_copy = age;
+========================================================================================================================
+Now, confirm to me a very important verdict:
+There are only three primary ways to move data in Rust:
+1. Assign the ownership to a new variable.
+2. Pass the ownership to a function.
+3. Return the ownership from a function to the outside.
+Right?
+========================================================================================================================
+So what about the Box, it is an Owner as well. How to 'move' the Box.
+When we write the code:
+let student = Student { age: 12 };
+let b = Box::new(student);
+let c = b;
+
+We only move the Box struct, not the student on the Heap. Right?
+========================================================================================================================
+Is there any solution to move the data on the Heap?
+========================================================================================================================
+Now I have a simple code:
+let mut student = Student { age: 12 };
+let new_stu = student;
+println!("{}", student.age);
+student = Student { age: 12 };
+
+Why do I get the error: Value used after being moved [E0382] in student.age
+But the line: student = Student { age: 12 }; does not get an error?
+========================================================================================================================
+Now I have the signature of the Pin:
+impl<Ptr: Deref<Target: Unpin>> Pin<Ptr>
+I realize a new concept you never mentioned before:
+We can "Trait Bound" a Trait type. Right?
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Cơ chế điền self parameter khi call function +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Now we move to the next main session: Data Structure.
+We approach this session with this strategy:
+1. Give me the list of popular Data Structure which developer use in code constantly.
+2. With each Data Structure, explain it to me with the First Principle. Then give me the list of real-world use cases of it. 
+
+First of all, give me the list of popular Data Structure. After that, I will ask you for an explanation and the use case for each one.
+========================================================================================================================
+I think I described my request incorrectly, which confused you.
+I do not mean "Data Structure", I mean the struct and enum that the Rust developer uses constantly in the code. I can list some of them as my knowledge:
+Option, Result, Box, Vector,...
+And I want the type that is really popular, that the developers use every day.
+Example with the list you gave me: Vector, Linked List, The Stack, The Queue. I only need the Vector.
+Note, I do not need the primitive types like Integers, Floats, Boolean,...
+========================================================================================================================
+Now, for each type, explain to me about it with the First Principle. Then give me the list of its most popular use cases. 
+Example with Option: 
+- When do we use match with it?
+- When do we unwrap it?
+Or how to initialize a Vec, push data to the Vec,...
+
+Are you ready? 
+========================================================================================================================
+Hold on. I realize a concept that confuses me. So we must discuss it right now. I have this code:
+struct Student {
+    age: i32,
+}
+
+impl Student {
+    fn change_age(&mut self) {
+        self.age = 34;
+    }
+}
+
+fn main() {
+    let mut student = Student { age: 12 };
+    student.change_age();
+}
+
+When the student calls the change_age() function, we implicitly borrow a mutable pointer of the student to pass to &mut self. Right?
+========================================================================================================================
+My IDE, the Rust Rover, has a robust mechanism. When I write the line:
+student.change_age();
+
+The IDE will indicate that line: (&mut student).change_age();
+Does this make sense with your explanation?
+========================================================================================================================
+Now we come to the most tricky part. Your example was wrong. When I write this code:
+let boxed_ptr = Box::new(&mut student);
+boxed_ptr.change_age();
+
+My IDE hint that: (&mut **boxed_ptr).change_age();
+
+And I got the error:
+Cannot borrow immutable local variable `boxed_ptr` as mutable.
+
+Explain to me.
+========================================================================================================================
+Your explanation about The Crime: The Chain of Mutability is not reasonable.
+With this code, I got no error:
+let mut student = Student { age: 12 };
+    let boxed_ptr = Box::new(&mut student);
+    let c = &mut **boxed_ptr;
+========================================================================================================================
+Now I have this code:
+struct Student {
+    age: i32,
+}
+
+impl Student {
+    fn change_age(&mut self) {
+        self.age = 34;
+    }
+}
+
+fn change_student_age(student: &mut Student) {
+    student.change_age();
+}
+
+fn main() {
+    let mut student = Student { age: 12 };
+    let ref_student = &mut student;
+    change_student_age(ref_student);
+}
+
+As you can see, when passing ref_student to change_student_age, we create a reborrow pointer. When calling student.change_age() function inside the change_student_age, we reborrow the pointer from student. But the student is a reborrowed pointer as well.
+
+So, we can reborrow from the reborrowed pointer. Right?
+========================================================================================================================
+Now I update the code:
+struct Student {
+    age: i32,
+}
+
+impl Student {
+    fn change_self(self) {}
+}
+
+fn main() {
+    let student = Student { age: 12 };
+    let ref_student = &student;
+    ref_student.change_self();
+}
+
+And I got the error: cannot move out of `*ref_student` which is behind a shared reference [E0507].
+
+I can understand this error, but I want you to explain it to me as confirmation.
+And this code proves the concept:
+When we call a function, the compiler will try to Autoref/Autoderef to satisfy what the self is. And the compiler Autoref/Autoderef (borrow or move) from the unit on the left of the "." operator. Right?
+========================================================================================================================
